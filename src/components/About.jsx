@@ -4,7 +4,7 @@ import { HiCheckCircle, HiPhone, HiArrowRight } from "react-icons/hi2";
 import Navbar from "./sub-components/Navbar";
 import Footer from "./sub-components/Footer";
 
-import img_handshake from "../assets/images/handshake.jpg";
+import img_people_in_meeting from "../assets/images/people-in-meeting.jpg";
 
 function About() {
   const location = useLocation();
@@ -61,7 +61,7 @@ function About() {
                   <div className="absolute -bottom-5 -right-5 h-[85%] w-[85%] rounded-sm bg-[#054383] sm:-bottom-7 sm:-right-7" />
 
                   <img
-                    src={img_handshake}
+                    src={img_people_in_meeting}
                     alt="Business professionals shaking hands during a meeting"
                     className="relative z-10 aspect-[3/4] w-full rounded-sm object-cover shadow-md"
                     loading="lazy"
