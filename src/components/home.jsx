@@ -1,445 +1,571 @@
-import { useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
-import { X, DollarSign, Clock, Book, Database, TrendingUp, Cloud, Check, Home as House, Send, BookOpen } from "react-feather";
-import emailjs from "emailjs-com";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import {
+  HiOutlineAcademicCap,
+  HiOutlineArrowPath,
+  HiOutlineBanknotes,
+  HiOutlineBriefcase,
+  HiOutlineBuildingOffice2,
+  HiOutlineBuildingStorefront,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineClipboardDocumentCheck,
+  HiOutlineDocumentCheck,
+  HiOutlineLightBulb,
+  HiOutlinePhone,
+  HiOutlineUserCircle,
+  HiOutlineUserGroup,
+} from "react-icons/hi2";
+import Navbar from "./sub-components/Navbar";
+import TestimonialsSection from "./sub-components/TestimonialsSection";
+import Footer from "./sub-components/Footer";
 
-import Navigation from "./sub-components/navigation";
-import Footer from "./sub-components/footer";
+import logo_google from "../assets/images/google-logo.png";
+import logo_tax_practitioners from "../assets/images/tax-practitioners-board-logo.png";
+import badge_xero from "../assets/images/xero-badge.png";
+import badge_quickbooks from "../assets/images/quickbooks-platinum-tier-badge.png";
+import img_home_page_hero from "../assets/images/people-talking.jpg";
+import img_florist from "../assets/images/florist.jpg";
+import img_person_on_phone from "../assets/images/person-on-phone.jpg";
 
-const Home = () => {
-  const [isPopUpOpen, setPopUpOpen] = useState(false);
-  const [isPopUpClosed, setPopUpClosed] = useState(false);
-  const [hasJoined, setHasJoined] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const form = useRef();
-
-  // Set the page's title
-  document.title = "Home | KLAccountants";
+function Home() {
+  const location = useLocation();
 
   useEffect(() => {
-    let slideIndex = 0;
+    document.title =
+      "Tax Accountant Melbourne and Australia-Wide | KL Accountants";
 
-    const init = async () => {
-      // Automatically scroll to top on page load
-      window.scrollTo(0, 0);
+    // Automatically scroll to top on page load
+    window.scrollTo(0, 0);
 
-      showSlides();
-
-      function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("slide");
-
-        for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = "none";
-        }
-
-        slideIndex++;
-
-        if (slideIndex > slides.length) {
-          slideIndex = 1
-        }
-
-        slides[slideIndex - 1].style.display = "block";
-        setTimeout(showSlides, 6500);
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
       }
-
-      // Automatic pop-up
-      let closeBtn = document.getElementById("close-btn");
-
-      // The pop-up opens after 3 seconds
-      setTimeout(() => {
-        setPopUpOpen(true);
-      }, 3000);
-
-      // Close the pop-up
-      closeBtn.addEventListener("click", () => {
-        setPopUpOpen(false);
-        setPopUpClosed(true);
-      });
-    };
-
-    init();
-  });
-
-  const handleNameChange = (event) => {
-    setName(event.target.value);
-  };
-
-  const handleEmailChange = (event) => {
-    setEmail(event.target.value);
-  };
-
-  const sendEmail = (event) => {
-    event.preventDefault();
-    if (name != "" && email != "") {
-      emailjs.sendForm(
-        process.env.REACT_APP_SERVICE_ID,
-        process.env.REACT_APP_TEMPLATE_ID,
-        form.current,
-        process.env.REACT_APP_USER_ID
-      ).then(() => {
-        setHasJoined(true);
-      }, (err) => {
-        console.log(err.text);
-      });
     }
-  };
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [location]);
 
   return (
-    <div className="page">
-      <Navigation />
+    <div>
+      <div className="min-h-screen bg-white font-geist">
+        <Navbar />
 
-      <div className="content home">
-        <div className={"pop-up " + (isPopUpOpen ? "pop-up-open" : "") + (isPopUpClosed ? "pop-up-hide" : "")}>
-          <div className="pop-up-card">
-            <button id="close-btn">
-              <X />
-            </button>
+        {/* Hero Section */}
+        <section className="relative w-full overflow-hidden bg-white">
+          {/* Desktop Background Image */}
+          <div className="absolute inset-0 hidden md:block">
+            <img
+              src={img_home_page_hero}
+              alt="Professional consultation"
+              className="h-full w-full object-cover object-center"
+            />
 
-            <div className="pop-up-content">
-              <div className={(hasJoined ? "pop-up-hide" : "")}>
-                <h3>Join Our Newsletter</h3>
-                <p>Enter your name and email address below, and we will email our free, concise list of deductions that you can claim to reduce your tax. Plus we will email our regular newsletter to you to keep you up to date.</p>
+            {/* White Gradient Overlay for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/40 to-transparent" />
+          </div>
 
-                <form ref={form} onSubmit={sendEmail}>
-                  <input
-                    className="name-field"
-                    name="name"
-                    type="text"
-                    placeholder="Name"
-                    onChange={handleNameChange}
+          {/* Mobile Image */}
+          <div className="relative mx-auto w-full px-3 pt-3 md:hidden">
+            <img
+              src={img_home_page_hero}
+              alt="Professional consultation"
+              className="aspect-[16/9] w-full rounded-xl object-cover object-center"
+            />
+          </div>
+
+          {/* Hero Content */}
+          <div className="relative z-10 mx-auto flex min-h-0 max-w-[1440px] items-center px-5 pt-6 pb-10 sm:px-8 sm:pt-8 md:min-h-[750px] md:px-12 md:py-12 lg:px-16 xl:px-20">
+            <div className="w-full md:max-w-[570px] lg:max-w-[590px]">
+              <h1 className="mb-5 font-semibold text-[32px] leading-[1.2] tracking-tight text-[#222222] sm:text-[40px] md:text-[44px] lg:text-[48px]">
+                Maximise your income, minimise your stress.
+              </h1>
+
+              <p className="mb-6 text-[15px] leading-[1.65] text-[#222222] sm:text-base">
+                We help the serious career person, business owner, property or
+                SMSF investor reduce their tax and restructure to build wealth
+                through personalised attention from an expert tax strategist. If
+                you value straight talking, clear explanations, and fast
+                response within 24 hours to your enquiry, then book a
+                consultation today.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:flex-nowrap">
+                {/* Book a Consultation */}
+                <a
+                  href="https://calendly.com/ken-x1q/complimentary-consultation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center rounded-full bg-[#054383] px-5 py-2.5 text-sm text-white transition-all duration-300 hover:bg-[#033466] hover:shadow-md sm:w-auto"
+                >
+                  Book a Consultation
+                </a>
+
+                {/* Google Reviews */}
+                <a
+                  href="https://share.google/4CvPiQbQhps0MoRB5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center rounded-full border-2 border-[#054383] px-5 py-2.5 text-sm font-medium text-[#054383] transition-all duration-300 hover:bg-[#054383] hover:text-white sm:w-auto"
+                >
+                  See Our Google Reviews
+                </a>
+
+                {/* Bark.com Reviews */}
+                <a
+                  href="https://www.bark.com/en/au/company/kl-accountants-pty-ltd/wygZR/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center rounded-full border-2 border-[#054383] px-5 py-2.5 text-sm font-medium text-[#054383] transition-all duration-300 hover:bg-[#054383] hover:text-white sm:w-auto"
+                >
+                  See Our Bark.com Reviews
+                </a>
+              </div>
+
+              {/* Google Reviews & Accreditation Badges */}
+              <div className="mt-6 flex flex-col items-start gap-4 md:flex-row md:flex-nowrap md:items-center md:gap-5">
+                {/* Google Reviews */}
+                <a
+                  href="https://share.google/4CvPiQbQhps0MoRB5"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-fit shrink-0 items-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md"
+                >
+                  <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center bg-white sm:h-[82px] sm:w-[82px]">
+                    <img
+                      src={logo_google}
+                      alt="Google"
+                      className="h-10 w-10 object-contain sm:h-12 sm:w-12"
+                    />
+                  </div>
+
+                  <div className="flex flex-col justify-center border-l border-gray-100 px-4 py-3 sm:px-5">
+                    <span className="text-sm leading-tight text-gray-600">
+                      Google
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl font-semibold leading-tight text-gray-700 sm:text-2xl">
+                        5.0
+                      </span>
+
+                      <span
+                        className="whitespace-nowrap text-lg leading-tight tracking-[-1px] text-[#FF9900] sm:text-xl"
+                        aria-label="5 out of 5 stars"
+                      >
+                        ★★★★★
+                      </span>
+                    </div>
+                  </div>
+                </a>
+
+                {/* Accreditation Badges */}
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5 md:flex-nowrap">
+                  <img
+                    src={logo_tax_practitioners}
+                    alt="Tax Practitioners Board"
+                    className="h-16 w-auto max-w-[135px] object-contain sm:h-20 sm:max-w-[155px]"
                   />
 
-                  <input
-                    className="email-field"
-                    name="email"
-                    type="email"
-                    placeholder="Email"
-                    onChange={handleEmailChange}
+                  <img
+                    src={badge_xero}
+                    alt="Xero Badge"
+                    className="h-16 w-auto max-w-[135px] object-contain sm:h-20 sm:max-w-[155px]"
                   />
 
-                  <input className="submit-email" type="submit" value="Subscribe" />
-
-                  <p className="pop-up-disclaimer">We {`won't`} spam! You can unsubscribe at any time.</p>
-                </form>
-              </div>
-
-              <div className={(hasJoined ? "" : "pop-up-hide")}>
-                <h3>Thank you for joining!</h3>
+                  <img
+                    src={badge_quickbooks}
+                    alt="QuickBooks Platinum Tier"
+                    className="h-16 w-auto max-w-[135px] object-contain sm:h-20 sm:max-w-[155px]"
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="home-img">
-          <h1>Your Trusted Tax Accountants & Business Advisers</h1>
-        </div>
-
-        <h2 className="home-heading">{`WE'RE`} TAXATION ACCOUNTANTS & BUSINESS CFOs</h2>
-        <h3 className="home-sub-heading">{`We're`} Here to Help You with Your Tax Returns and Tax Advice</h3>
-        <p>You get an experienced professional personally dedicated to you - your tax and business needs. {`We're`} passionate to build an ongoing, long term relationship with you, plus {`you'll`} receive prompt responses to your phone calls and emails. Even with complex work, we will get you results in a timely and professional way.</p>
-
-        <p>For SME businesses, we offer a <Link to="/virtual-cfo-and-outsourced-accountant-plans">Virtual CFO package</Link> so that your business can have the services of a CFO outsourced at a fraction of the cost.</p>
-
-        <p>Whether {`it's`} for your {`family's`} tax planning, business accounting, or you want to know the tax implications on selling a property, or you want advice on your super and retirement planning - {`we're`} here to help you.</p>
-
-        <div className="info-boxes">
-          <div className="info-row">
-            <div className="info-box">
-              <div className="info-icon-container">
-                <DollarSign className="info-icon" />
-              </div>
-              <h2 className="info-heading">Maximise Your Tax Return</h2>
-              <p>{`We'll`} do our utmost to find ways to <Link to="/personal-tax-returns-for-individuals-and-sole-traders">
-                save you time and money.
-              </Link></p>
+        {/* Who We Help Section */}
+        <section className="w-full bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+            {/* Left Image */}
+            <div className="relative w-full overflow-hidden">
+              <img
+                src={img_florist}
+                alt="Business owner working in her florist shop"
+                className="h-[320px] w-full object-cover object-center sm:h-[420px] lg:h-[560px]"
+              />
             </div>
 
-            <div className="info-box">
-              <div className="info-icon-container">
-                <Clock className="info-icon" />
-              </div>
-              <h2 className="info-heading">Affordable, Timely Responses from an Accountant Near You</h2>
-              <p>
-                <Link to="/about-us">
-                  An experienced accountant is constantly on hand to take your call;
-                </Link> otherwise we will reply to your message within 24 hours.
-              </p>
-            </div>
+            {/* Right Content */}
+            <div className="w-full">
+              <h2 className="mb-5 text-[36px] font-semibold leading-tight tracking-tight text-[#054383] sm:text-[42px] md:text-[46px] lg:text-[42px] xl:text-[46px]">
+                Who We Help.
+              </h2>
 
-            <div className="info-box">
-              <div className="info-icon-container">
-                <Book className="info-icon" />
-              </div>
-              <h2 className="info-heading">Simplify your Business Accounting, BAS, ASIC and ATO Lodgments</h2>
-              <p>
-                We can streamline your compliance obligations - anything from <Link to="/small-business-accounting-and-tax">
-                  business activity statements to ASIC requirements and ATO lodgements.
-                </Link>
+              <p className="mb-8 max-w-[550px] text-[15px] leading-[1.7] text-[#444444] sm:text-base">
+                We provide personalised accounting and tax services to help
+                individuals, professionals and businesses achieve their
+                financial goals.
               </p>
+
+              {/* Categories */}
+              <div className="flex flex-col gap-6 sm:gap-7">
+                {/* Individuals and Families */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineUserGroup className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      Individuals and Families
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      Tax returns, investment income and tax planning for the
+                      year ahead.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Sole Traders */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineBriefcase className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      Sole Traders, Self-Employed and Contractors
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      Tax, GST, BAS and keeping your records on track.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Property Investors */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineBuildingOffice2 className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      Property Investors
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      Rental deductions, selling a property and capital gains
+                      tax, including for foreign investors. Also CGT for share
+                      market and crypto investors.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Business Owners */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineBuildingStorefront className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      Business Owners
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      Company, trust and partnership accounting - financial
+                      statements, tax and BAS; ASIC and ATO services, Xero and
+                      QuickBooks. Structuring advice to set up companies and
+                      trusts to minimise tax and protect assets.
+                    </p>
+                  </div>
+                </div>
+
+                {/* SMSF Trustees */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineBanknotes className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      SMSF Trustees
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      SMSF set up, annual accounts, tax returns and compliance.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Estate and Retirement Planning */}
+                <div className="flex items-start gap-4">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#054383]">
+                    <HiOutlineDocumentCheck className="h-5 w-5 text-[#054383]" />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-1 text-[16px] font-semibold text-[#054383] sm:text-[17px]">
+                      Estate and Retirement Planning
+                    </h3>
+                    <p className="text-[14px] leading-[1.7] text-[#444444] sm:text-[15px]">
+                      Estate and retirement planning from a tax perspective,
+                      including deceased estates, working together with your
+                      lawyer and financial planner.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="info-row">
-            <div className="info-box">
-              <div className="info-icon-container">
-                <Database className="info-icon" />
+        {/* How It Works Section */}
+        <section className="w-full bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-[1440px]">
+            {/* Section Heading */}
+            <div className="mb-10 text-center sm:mb-12">
+              <h2 className="text-[34px] font-semibold leading-tight tracking-tight text-[#054383] sm:text-[42px] md:text-[46px]">
+                How It Works.
+              </h2>
+            </div>
+
+            {/* Cards Grid */}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {/* Step 1 */}
+              <div className="group flex min-h-[280px] flex-col border border-[#EAEAEA] border-b-[3px] border-b-[#054383] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8">
+                <div className="mb-7 flex h-[68px] w-[68px] items-center justify-center bg-[#F3F5FA]">
+                  <HiOutlineChatBubbleLeftRight className="h-9 w-9 text-[#173D70]" />
+                </div>
+
+                <h3 className="mb-3 text-[17px] font-semibold leading-snug text-[#054383]">
+                  Talk to us.
+                </h3>
+
+                <p className="text-[15px] leading-[1.6] text-[#444444]">
+                  Book a free consultation or send a message. Works for clients
+                  anywhere in Australia: phone, email or online meeting. We
+                  reply within one business day.
+                </p>
               </div>
-              <h2 className="info-heading">Company, Trust, Partnership or Sole Trader - Structures to Grow Your Business</h2>
-              <p>
-                <Link to="/company-structure-and-tax-returns">{`We'll`} give you strong, strategic advice and help you with set up</Link> and ongoing advice.
-              </p>
-            </div>
 
-            <div className="info-box">
-              <div className="info-icon-container">
-                <TrendingUp className="info-icon" />
+              {/* Step 2 */}
+              <div className="group flex min-h-[280px] flex-col border border-[#EAEAEA] border-b-[3px] border-b-[#054383] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8">
+                <div className="mb-7 flex h-[68px] w-[68px] items-center justify-center bg-[#F3F5FA]">
+                  <HiOutlineClipboardDocumentCheck className="h-9 w-9 text-[#173D70]" />
+                </div>
+
+                <h3 className="mb-3 text-[17px] font-semibold leading-snug text-[#054383]">
+                  We prepare, you approve.
+                </h3>
+
+                <p className="text-[15px] leading-[1.6] text-[#444444]">
+                  We explain the result in plain English, then lodge when you
+                  have reviewed.
+                </p>
               </div>
-              <h2 className="info-heading">Superannuation and Retirement Planning, and Accounting for Your Self-Managed Superannuation Fund (SMSF)</h2>
-              <p>
-                <Link to="/smsfs-accounting-and-compliance">{`We'll`} keep you updated on changes in the markets and legislation,</Link> and consult with you on your unique needs. {`We'll`} also look after your SMSF tax compliance for you.
-              </p>
-            </div>
 
-            <div className="info-box">
-              <div className="info-icon-container">
-                <Cloud className="info-icon" />
+              {/* Step 3 */}
+              <div className="group flex min-h-[280px] flex-col border border-[#EAEAEA] border-b-[3px] border-b-[#054383] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8">
+                <div className="mb-7 flex h-[68px] w-[68px] items-center justify-center bg-[#F3F5FA]">
+                  <HiOutlineArrowPath className="h-9 w-9 text-[#173D70]" />
+                </div>
+
+                <h3 className="mb-3 text-[17px] font-semibold leading-snug text-[#054383]">
+                  We keep you up to date.
+                </h3>
+
+                <p className="text-[15px] leading-[1.6] text-[#444444]">
+                  We keep you informed about new laws and provide ongoing advice
+                  to help deliver the best tax outcome.
+                </p>
               </div>
-              <h2 className="info-heading">Outsourced CFO for Your Business</h2>
-              <p>
-                <Link to="/virtual-cfo-and-outsourced-accountant-plans">Our virtual CFO service helps you streamline your business processes,</Link> provide clear management reporting with KPIs and analytics, increase efficiency with built-in bookkeeping, accounting and tax, plus budget analysis, forecasting and a whole lot more.
-              </p>
+
+              {/* Step 4 */}
+              <div className="group flex min-h-[280px] flex-col border border-[#EAEAEA] border-b-[3px] border-b-[#054383] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8">
+                <div className="mb-7 flex h-[68px] w-[68px] items-center justify-center bg-[#F3F5FA]">
+                  <HiOutlinePhone className="h-9 w-9 text-[#173D70]" />
+                </div>
+
+                <h3 className="mb-3 text-[17px] font-semibold leading-snug text-[#054383]">
+                  Questions, answered.
+                </h3>
+
+                <p className="text-[15px] leading-[1.6] text-[#444444]">
+                  We respond to your questions throughout the year.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="review-links-container">
-          <a
-            className="animated-link"
-            href="https://share.google/4CvPiQbQhps0MoRB5"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>See our Google Reviews</span>
-          </a>
+        {/* Why Clients Stay with Us Section */}
+        <section className="relative w-full overflow-hidden bg-[#F7F9FA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+          {/* Subtle Background Decoration */}
+          <div className="pointer-events-none absolute -right-32 -top-32 h-[450px] w-[450px] rounded-full bg-[#054383]/[0.035] blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-[#054383]/[0.06] blur-3xl" />
 
-          <a
-            className="animated-link"
-            href="https://www.bark.com/en/au/b/kl-accountants-pty-ltd/wygZR/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>See our Bark.com Reviews</span>
-          </a>
-        </div>
-        <br />
+          <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 xl:gap-20">
+            {/* Left Heading Area */}
+            <div className="flex flex-col justify-start lg:sticky lg:top-24 lg:h-fit">
+              <span className="mb-4 text-sm font-semibold uppercase tracking-[1.5px] text-[#054383]">
+                The Difference We Make
+              </span>
 
-        <div className="parallax-container">
-          <div className="testimonials-heading">
-            <p>What Clients Say About Us</p>
-            <h2>Testimonials</h2>
-            <div className="heading-divider"></div>
-          </div>
+              <h2 className="mb-6 max-w-[560px] text-[38px] font-semibold leading-[1.15] tracking-tight text-[#292F30] sm:text-[46px] md:text-[52px] lg:text-[54px] xl:text-[60px]">
+                Why Clients Stay with Us
+              </h2>
 
-          <div className="slideshow-container">
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken approaches his work in a most professional manner. Not only does he provide accurate, timely and competent advice and feedback, he is also responsive, friendly, caring and patient to the many questions (too many!) that I had. I am extremely pleased with the advice and services provided by Ken and would not hesitate to recommend him to anyone who requires accounting and tax consulting.
-
-                <span className="name">Cheng</span>
-                <span className="role">University administrator</span>
+              <p className="max-w-[510px] text-[16px] leading-[1.8] text-[#444444] sm:text-[17px]">
+                We believe great accounting is about more than numbers. It's
+                about building lasting relationships, understanding your goals
+                and being there when you need us.
               </p>
+
+              <div className="mt-8 h-[3px] w-16 rounded-full bg-[#054383]" />
             </div>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                Thanks to Ken and the team for helping us with our tax. It was quick, hassle free and at a reasonable price. Looking forward to having him lodge our next tax return.
+            {/* Right Timeline Area */}
+            <div className="relative">
+              {/* Vertical Timeline Line */}
+              <div className="absolute bottom-12 left-[29px] top-12 w-px bg-[#054383]/60 sm:left-[35px]" />
 
-                <span className="name">Jesse</span>
-                <span className="role">Property investor</span>
-              </p>
-            </div>
+              <div className="flex flex-col gap-10 sm:gap-12">
+                {/* Benefit 1 */}
+                <div className="relative flex items-start gap-5 sm:gap-8">
+                  <div className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center bg-white shadow-sm ring-1 ring-gray-100 sm:h-[72px] sm:w-[72px]">
+                    <HiOutlineUserCircle className="h-9 w-9 text-[#054383] sm:h-11 sm:w-11" />
+                  </div>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                I have been using Ken as my accountant for the past few years. He is extremely professional and always delivers my tax return within an efficient time frame. His knowledge of the tax system is commendable and I {`wouldn't`} trust anyone else with my personal information!
+                  <div className="flex-1 pt-1">
+                    <h3 className="mb-3 text-[19px] font-semibold leading-snug text-[#292F30] sm:text-[21px]">
+                      One Accountant Who Knows Your Situation
+                    </h3>
 
-                <span className="name">Stephanie</span>
-                <span className="role">Pharmacist</span>
-              </p>
-            </div>
+                    <p className="text-[14px] leading-[1.8] text-[#444444] sm:text-[15px]">
+                      You deal with the same experienced professional and small
+                      team year after year.
+                    </p>
+                  </div>
+                </div>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                I am very pleased with KL Accountants for providing tax advisory services on my business and personal tax returns. Their advisors are very engaging, friendly, energetic, honest, reliable and professional. I feel my business affairs are in good hands.
+                {/* Benefit 2 */}
+                <div className="relative flex items-start gap-5 sm:gap-8">
+                  <div className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center bg-white shadow-sm ring-1 ring-gray-100 sm:h-[72px] sm:w-[72px]">
+                    <HiOutlineChatBubbleLeftRight className="h-9 w-9 text-[#054383] sm:h-11 sm:w-11" />
+                  </div>
 
-                <span className="name">Lap</span>
-                <span className="role">Mortgage broker</span>
-              </p>
-            </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="mb-3 text-[19px] font-semibold leading-snug text-[#292F30] sm:text-[21px]">
+                      Clear Answers, Fast
+                    </h3>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken has been my accountant since 2013. During this time, apart from the annual tax returns, Ken and his team have helped us to set up family trusts and advised us on our superannuation options. My wife and I have always found Ken to be approachable, friendly, helpful and professional. We would highly recommend KL Accountants to any prospective clients.
+                    <p className="text-[14px] leading-[1.8] text-[#444444] sm:text-[15px]">
+                      Calls taken promptly, and written replies within 24 hours.
+                    </p>
+                  </div>
+                </div>
 
-                <span className="name">Jason</span>
-                <span className="role">Investor</span>
-              </p>
-            </div>
+                {/* Benefit 3 */}
+                <div className="relative flex items-start gap-5 sm:gap-8">
+                  <div className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center bg-white shadow-sm ring-1 ring-gray-100 sm:h-[72px] sm:w-[72px]">
+                    <HiOutlineLightBulb className="h-9 w-9 text-[#054383] sm:h-11 sm:w-11" />
+                  </div>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken is someone I can trust and provides trouble free personal advice.
+                  <div className="flex-1 pt-1">
+                    <h3 className="mb-3 text-[19px] font-semibold leading-snug text-[#292F30] sm:text-[21px]">
+                      Advice, Not Just Compliance
+                    </h3>
 
-                <span className="name">Yvonne</span>
-                <span className="role">Minister of religion</span>
-              </p>
-            </div>
+                    <p className="text-[14px] leading-[1.8] text-[#444444] sm:text-[15px]">
+                      We look at your structure, tax position and plans, not
+                      only this year's return.
+                    </p>
+                  </div>
+                </div>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                We have been with Ken for nearly 10 years now, and over the time {`he's`} been very helpful and resourceful to meet all accounting and taxation needs. We would highly recommend him to anyone.
+                {/* Benefit 4 */}
+                <div className="relative flex items-start gap-5 sm:gap-8">
+                  <div className="relative z-10 flex h-[60px] w-[60px] shrink-0 items-center justify-center bg-white shadow-sm ring-1 ring-gray-100 sm:h-[72px] sm:w-[72px]">
+                    <HiOutlineAcademicCap className="h-9 w-9 text-[#054383] sm:h-11 sm:w-11" />
+                  </div>
 
-                <span className="name">Stefanus</span>
-                <span className="role">Property developer</span>
-              </p>
-            </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="mb-3 text-[19px] font-semibold leading-snug text-[#292F30] sm:text-[21px]">
+                      Experience You Can Rely On
+                    </h3>
 
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken has been my accountant for my SMSF for the last four years. He is very reliable and has always responded to all my queries with comprehensive answers promptly.
-
-                <span className="name">Patrick</span>
-                <span className="role">Senior manager</span>
-              </p>
-            </div>
-
-            <div className="slide fade">
-              <p className="slide-text">
-                KL Accountants have been a blessing to me in the past 8 years! Being a single mum and running a business, I rest assured that all my accounting needs are well taken care of. I highly recommend KL Accountants for all your accounting matters.
-
-                <span className="name">Lisa</span>
-                <span className="role">Owner of dry cleaning company</span>
-              </p>
-            </div>
-
-            <div className="slide fade">
-              <p className="slide-text">
-                Thank you for all your advice and help in preparing my SMSF tax returns. Your advice has been very professional and helpful.
-
-                <span className="name">Peter</span>
-                <span className="role">Retired with a self managed super fund</span>
-              </p>
-            </div>
-
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken helped me out ten years ago when I was facing a marriage breakup and a potential ruinous financial situation. He came to my rescue and sorted out all of the mess. I have always found Ken to be competent, reliable and a person of unquestionable integrity.
-
-                <span className="name">Siew</span>
-                <span className="role">Administrator</span>
-              </p>
-            </div>
-
-            <div className="slide fade">
-              <p className="slide-text">
-                As a client since 2010, I have found Ken to be very professional, knowledgeable, efficient and approachable. He is always happy to offer prompt, sound advice and excellent support to all my accounting needs including my annual tax returns. I strongly recommend Ken.
-
-                <span className="name">Dolly</span>
-                <span className="role">SMSF and trust client</span>
-              </p>
-            </div>
-
-            <div className="slide fade">
-              <p className="slide-text">
-                Ken is very professional in his approach and is always ready to answer any queries relating to tax matters.
-
-                <span className="name">Ping</span>
-                <span className="role">Retired with SMSF</span>
-              </p>
+                    <p className="text-[14px] leading-[1.8] text-[#444444] sm:text-[15px]">
+                      Our principal has over 25 years' experience in financial
+                      services, public accounting and tax.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="why-info-section">
-          <h2>Why Choose a Professional Tax Agent</h2>
-          <p>We are an established firm with many long standing and newer clients who prefer an ongoing relationship with the same professional accountant or financial adviser. This way we understand your personal and business needs and look forward to grow together with you for many years.</p>
+        <TestimonialsSection />
 
-          <p>We are dedicated to provide you with timely, accurate advice - so saving you time and money.</p>
+        {/* Discovery Call CTA Section */}
+        <section className="w-full bg-white px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-8 overflow-hidden rounded-[24px] bg-[#F3F4F5] px-6 py-10 sm:px-10 sm:py-12 md:px-12 lg:flex-row lg:justify-start lg:gap-12 lg:px-16 lg:py-12">
+            {/* Left Content */}
+            <div className="w-full lg:max-w-[750px] xl:max-w-[780px] lg:flex-1">
+              <h2 className="mb-5 text-[34px] font-semibold leading-[1.15] tracking-tight text-[#292F30] sm:text-[42px] md:text-[48px] lg:text-[54px]">
+                Not sure where to start?
+              </h2>
 
-          <p>We are your trusted specialists to help you with tax and advice, including:</p>
-          <p>
-            <Check className="blue-checkmark" />
-            Accounting, Tax Returns, tax planning and advice
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Business Structures (sole traders, partnerships, companies and trusts)
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Company Registered Agent (for company formation)
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Cloud Accounting advice
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Superannuation and Self Managed Superannuation Funds
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Tax on Bitcoin and Cryptoassets
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            <Link to="/life-insurance-and-income-protection-insurance">Insurance protection to grow and protect your wealth</Link>
-          </p>
-          <p>
-            <Check className="blue-checkmark" />
-            Retirement and Estate planning to achieve your long term goals for you and your family.
-          </p>
-        </div>
+              <p className="mb-7 text-[16px] leading-[1.7] text-[#333333] sm:text-[18px]">
+                Book a free discovery call to discuss your financial and
+                accounting needs, understand your situation, and identify the
+                next steps with clear, practical advice.
+              </p>
 
-        <div className="financial-services-section">
-          <h2>We and our network of partners can help you with services from Life Insurance to Home Loans</h2>
-          <div className="heading-divider"></div>
+              {/* CTA Buttons */}
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                {/* Consultation Button */}
+                <a
+                  href="https://calendly.com/ken-x1q/complimentary-consultation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#054383] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#033466] hover:shadow-md"
+                >
+                  Book a Consultation
+                </a>
 
-          <div className="info-squares">
-            <div className="info-square">
-              <House className="info-square-icon first" />
-              <p>Home Loans & Property Purchases</p>
+                {/* Phone Button */}
+                <a
+                  href="tel:+61404362268"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#054383] bg-transparent px-6 py-3 text-sm font-semibold text-[#054383] transition-all duration-300 hover:bg-[#054383] hover:text-white"
+                >
+                  <HiOutlinePhone className="h-5 w-5" />
+                  0404 362 268
+                </a>
+              </div>
             </div>
 
-            <div className="info-square">
-              <Database className="info-square-icon second" />
-              <p>Business Loans, Motor Vehicle & Asset Finance</p>
-            </div>
+            {/* Right Image */}
+            <div className="relative flex w-full max-w-[340px] shrink-0 items-center justify-center py-3 sm:max-w-[380px] lg:w-[32%] lg:max-w-[380px]">
+              {/* Offset Background */}
+              <div className="absolute bottom-0 left-[8%] h-[88%] w-[82%] translate-x-[-6px] translate-y-[5px] rounded-sm bg-[#054383]" />
 
-            <div className="info-square">
-              <Send className="info-square-icon third" />
-              <p>Life & Income Protection Insurance</p>
-            </div>
-
-            <div className="info-square">
-              <BookOpen className="info-square-icon fourth" />
-              <p>Wills & Estate Planning</p>
+              <img
+                src={img_person_on_phone}
+                alt="Professional speaking on the phone"
+                className="relative z-10 aspect-[3/4] w-[82%] max-h-[360px] rounded-sm object-cover object-center shadow-sm"
+              />
             </div>
           </div>
+        </section>
 
-          <p>We have years of industry experience across a wide variety of financial services. Plus we work alongside other financial professionals from different disciplines, such as mortgage brokers and lawyers.</p>
-
-          <Link className="contact-link" to="/contact-us">
-            <p>Contact Us</p>
-          </Link>
-        </div>
+        <Footer />
       </div>
-
-      <Footer />
     </div>
   );
-};
+}
 
 export default Home;

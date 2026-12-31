@@ -1,118 +1,150 @@
 import { Link } from "react-router-dom";
-import { Facebook, Linkedin } from "react-feather";
+import { FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
+import {
+  HiOutlineEnvelope,
+  HiOutlinePhone,
+  HiOutlineMapPin,
+} from "react-icons/hi2";
 
-const Footer = () => {
+import logo_tax_practitioners from "../../assets/images/tax-practitioners-board-logo.png";
+import badge_xero from "../../assets/images/xero-badge.png";
+import badge_quickbooks from "../../assets/images/quickbooks-platinum-tier-badge.png";
+
+function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const navigationLinks = [
+    { label: "About Us", to: "/about-us" },
+    { label: "Blog", to: "/blog" },
+    { label: "Services", to: "/services" },
+    { label: "FAQs", to: "/faqs" },
+    { label: "Free Resources", to: "/free-resources" },
+    { label: "Privacy Policy", to: "/privacy-policy" },
+  ];
+
   return (
-    <div className="footer">
-      <div className="footer-info">
-        <div className="col-one">
-          <h2>Contact Us</h2>
-          <p>{`Don't`} hesistate to contact us.</p>
-          <p>
-            KL Accountants Pty Ltd ACN 618 931 178 as trustee for KLA Unit Trust
-            ABN 33 196 881 289
-          </p>
-          <br />
-
-          <p className="footer-heading">Office Address</p>
-          <p>Ground Floor,</p>
-          <p>470 St Kilda Road,</p>
-          <p>Melbourne VIC 3004, Australia</p>
-          <br />
-
-          <p className="footer-heading">Phone</p>
-          <p>0404 362 268</p>
-          <br />
-
-          <div className="footer-link">
-            <Link to="/privacy-policy">
-              <p>Privacy Policy</p>
-            </Link>
-          </div>
-
-          <div className="social-icons">
-            <a
-              href="https://www.facebook.com/KL-Accountants-432814013868876/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Facebook />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/company/kl-accountants-pty-ltd/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin />
-            </a>
-          </div>
-        </div>
-
-        <div className="col-two">
-          <img
-            className="tax-badge"
-            src={require("../../styles/images/tax-practitioners-board-logo.png")}
-            alt="Tax Practitioners Board"
-          />
-          <h2>Tax Agent</h2>
-          <p>25620586</p>
-          <p>
-            Tax is a complicated matter. It can cause big problems if you ignore
-            it. Let us help you!
-          </p>
-
-          <div className="footer-badges">
+    <footer className="bg-[#054383] text-white">
+      <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.5fr] lg:gap-16">
+          {/* LEFT COLUMN - LOGOS & REGISTRATION */}
+          <div className="flex flex-col items-start">
+            {/* Tax Practitioners Logo */}
             <img
-              className="xero-badge"
-              src={require("../../styles/images/xero-badge.png")}
-              alt="Xero Certified Advisor"
+              src={logo_tax_practitioners}
+              alt="Tax Practitioners Board"
+              className="h-36 w-36 object-contain"
             />
 
-            <img
-              className="quickbooks-badge"
-              src={require("../../styles/images/quickbooks-platinum-tier-badge.png")}
-              alt="QuickBooks Platinum Tier"
-            />
+            <p className="mt-5 text-sm leading-relaxed sm:text-base">
+              Registered Tax Agent No. 25620586
+            </p>
+
+            <p className="text-sm leading-relaxed sm:text-base">
+              KL Accountants Pty Ltd ACN 618 931 178 as trustee for KLA Unit
+              Trust ABN 33 196 881 289.
+            </p>
+
+            {/* Accounting Software Badges */}
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <img
+                src={badge_xero}
+                alt="Xero Badge"
+                className="h-24 w-auto object-contain"
+              />
+
+              <img
+                src={badge_quickbooks}
+                alt="QuickBooks Platinum Tier Badge"
+                className="h-24 w-auto object-contain"
+              />
+            </div>
           </div>
 
-          <div className="bark-badges">
-            <a
-              href="https://www.bark.com/en/au/company/kl-accountants-pty-ltd/wygZR/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                className="bark-badge"
-                src={require("../../styles/images/bark-badge-one.png")}
-                alt="KLAccountants Pty Ltd"
-              />
-            </a>
+          {/* MIDDLE COLUMN - CONTACT & SOCIALS */}
+          <div className="pt-1">
+            <h3 className="mb-5 text-xl font-medium">Let's connect</h3>
 
-            <a
-              href="https://www.bark.com/en/au/company/kl-accountants-pty-ltd/wygZR/"
-              target="_blank"
-              rel="noreferrer"
+            <div className="flex flex-col gap-3 text-sm sm:text-base">
+              <a
+                href="mailto:mail@klaccountants.com.au"
+                className="flex items-center gap-3 transition-colors hover:text-gray-300"
+              >
+                <HiOutlineEnvelope className="h-5 w-5 shrink-0" />
+                <span>mail@klaccountants.com.au</span>
+              </a>
+
+              <a
+                href="tel:61404362268"
+                className="flex items-center gap-3 transition-colors hover:text-gray-300"
+              >
+                <HiOutlinePhone className="h-5 w-5 shrink-0" />
+                <span>0404 362 268</span>
+              </a>
+
+              <p className="flex items-start gap-3">
+                <HiOutlineMapPin className="mt-0.5 h-5 w-5 shrink-0" />
+                <span className="leading-relaxed">
+                  Ground Floor, 470 St Kilda Road, Melbourne VIC 3004, Australia
+                </span>
+              </p>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="mt-7 flex items-center gap-4">
+              <a
+                href="https://www.facebook.com/KL-Accountants-432814013868876/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#172b3a] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#172b3a] hover:text-white"
+              >
+                <FaFacebookF className="h-5 w-5" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/kl-accountants-pty-ltd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#172b3a] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#172b3a] hover:text-white"
+              >
+                <FaLinkedinIn className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN - NAVIGATION */}
+          <div className="pt-1">
+            <h3 className="mb-5 text-xl font-medium">Links</h3>
+
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-col items-start gap-2"
             >
-              <img
-                className="bark-badge"
-                src={require("../../styles/images/bark-badge-two.png")}
-                alt="KLAccountants Pty Ltd"
-              />
-            </a>
+              {navigationLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="text-sm transition-colors hover:text-gray-300 hover:underline hover:underline-offset-4 sm:text-base"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
-        <br />
       </div>
 
-      <div className="footer-year">
-        <p>
-          &copy; 2017 - {new Date().getFullYear()} KL Accountants. All rights
-          reserved.
-        </p>
+      {/* Copyright Section */}
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-center border-t border-gray-400/50 py-5 text-center sm:py-6">
+          <p className="text-xs text-gray-300 sm:text-sm">
+            © 2017 - {currentYear} KL Accountants. All rights reserved.
+          </p>
+        </div>
       </div>
-    </div>
+    </footer>
   );
-};
+}
 
 export default Footer;
