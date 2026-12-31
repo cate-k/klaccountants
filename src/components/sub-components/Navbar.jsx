@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { HiPhone, HiBars3, HiXMark, HiArrowRight } from "react-icons/hi2";
 
+import logo from "../../assets/images/logo.png";
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -33,7 +35,7 @@ function Navbar() {
           {/* Logo */}
           <Link to="/" onClick={closeMenu} className="shrink-0">
             <img
-              src="/src/assets/images/logo.png"
+              src={logo}
               alt="KL Accountants"
               className="h-auto w-[150px] object-contain sm:w-[175px]"
             />
