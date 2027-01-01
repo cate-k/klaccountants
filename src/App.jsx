@@ -60,6 +60,13 @@ import BlogPostFortyTwo from "./components/posts/BlogPostFortyTwo";
 
 import "./App.css";
 
+// Restore the original URL after a 404 redirect
+const redirectPath = new URLSearchParams(window.location.search).get("p");
+
+if (redirectPath) {
+  window.history.replaceState(null, "", redirectPath);
+}
+
 function App() {
   return (
     <Router basename="/">
